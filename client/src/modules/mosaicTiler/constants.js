@@ -52,6 +52,7 @@ export const StudyOptions = [
   { value: "iorra", label: "IORRA" },
   { value: "estbb", label: "EstBB" },
   { value: "topmed", label: "TOPMed" },
+  { value: "herpacc", label: "HERPACC" },
 ];
 
 export const SexOptions = [

@@ -1,16 +1,7 @@
 
 import Container from "react-bootstrap/Container";
 import SwaggerUI from "swagger-ui-react";
-
-const defaultStudy = [
-  { value: "plco", label: "PLCO" },
-  { value: "ukbb", label: "UK Biobank" },
-  { value: "biovu", label: "BioVU" },
-  { value: "jap", label: "JAP" },
-  { value: "iorra", label: "IORRA" },
-  { value: "estbb", label: "EstBB" },
-  { value: "topmed", label: "TOPMed" },
-];
+import { StudyOptions } from "../mosaicTiler/constants";
 
 const mcaResponseFields = ["chromosome", "start", "end", "type", "cf"];
 const isMcaEndpoint =
@@ -33,7 +24,7 @@ export default function ApiAccess() {
     try {
       if (isMcaEndpoint(request.url) && request.body) {
         const parsedBody = typeof request.body === "string" ? JSON.parse(request.body) : { ...request.body };
-        const defaultStudySelection = normalizeStudySelection(defaultStudy);
+        const defaultStudySelection = normalizeStudySelection(StudyOptions);
         const selectedStudy = normalizeStudySelection(parsedBody.study);
         parsedBody.study = selectedStudy.length > 0 ? selectedStudy : defaultStudySelection;
         request.body = JSON.stringify(parsedBody);

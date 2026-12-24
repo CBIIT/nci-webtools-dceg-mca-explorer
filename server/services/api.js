@@ -557,6 +557,7 @@ const getMcaStudyDatasets = (study) => {
     iorra: ["IORRA_autosomal_mCAs", "IORRA_mLOX", "IORRA_mLOY"],
     estbb: ["EstBB_autosomal_mCAs", "EstBB_mCA_Explorer_events"],
     topmed: ["TOPMed_autosomal_mCAs", "TOPMed_mLOX", "TOPMed_mLOY"],
+    herpacc: ["HERPACC_mCA_events"],
   };
   const selectedStudies = Array.isArray(study) && study.length > 0 ? study : Object.keys(mcaDatasetsByStudy).map((value) => ({ value }));
   const datasets = selectedStudies.flatMap((item) => {
@@ -577,6 +578,7 @@ const getDenominatorStudyDatasets = (study) => {
     bbj: "JAP_BBJ_denominator",
     iorra: "IORRA_denominator",
     topmed: "TOPMed_denominator",
+    herpacc: "HERPACC_carrier_metadata",
   };
   const selectedStudies = Array.isArray(study) && study.length > 0 ? study : Object.keys(denominatorDatasetsByStudy).map((value) => ({ value }));
   const datasets = selectedStudies
